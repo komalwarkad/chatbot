@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Student Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #0f172a);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(99,102,241,0.2), transparent);
+    animation: moveBg 10s linear infinite;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-25%, -25%); }
+    100% { transform: translate(0,0); }
+}
+
+/* HERO */
+header {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 42px;
+    background: linear-gradient(90deg,#8b5cf6,#22d3ee,#ec4899);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+p {
+    margin-top: 10px;
+    color: #cbd5f5;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 25px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(90deg,#6366f1,#22d3ee);
+    color: white;
+    box-shadow: 0 0 15px rgba(99,102,241,0.6);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(99,102,241,1);
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px;
+    gap: 20px;
+}
+
+.card {
+    width: 220px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px rgba(99,102,241,0.6);
+}
+
+/* HOW IT WORKS */
+.section {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.step {
+    width: 250px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(0,0,0,0.3);
+}
+
+/* CHATBOT */
+df-messenger {
+    --df-messenger-button-titlebar-color: #6366f1;
+    --df-messenger-chat-background-color: #0f172a;
+    --df-messenger-font-color: white;
+    --df-messenger-user-message: #22d3ee;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 AI Student Assistant</h1>
+    <p>Your smart academic companion for queries like attendance, fees, marks & more</p>
+    <button class="btn" onclick="openChat()">💬 Start Chat</button>
+</header>
+
+<section class="cards">
+    <div class="card">📊 Attendance</div>
+    <div class="card">💰 Fees</div>
+    <div class="card">📚 Subjects</div>
+    <div class="card">📝 Exams</div>
+    <div class="card">📅 Timetable</div>
+    <div class="card">🎯 Marks</div>
+    <div class="card">🙋 Help</div>
+    <div class="card">🙏 Thanks</div>
+</section>
+
+<section class="section">
+    <h2>⚙️ How It Works</h2>
+    <div class="steps">
+        <div class="step">1️⃣ Ask your query</div>
+        <div class="step">2️⃣ AI processes it</div>
+        <div class="step">3️⃣ Get instant answer</div>
+    </div>
+</section>
+
+<footer>
+    🚀 Built with Dialogflow ✨ | AI Project 🎓
+</footer>
+
+<!-- Dialogflow Chatbot -->
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+<df-messenger
+  intent="WELCOME"
+  chat-title="AI Student Assistant 🤖"
+  agent-id="studentassistantbot-j9ky"
+  language-code="en">
+</df-messenger>
+
+<script>
+function openChat() {
+    const dfMessenger = document.querySelector("df-messenger");
+    const shadowRoot = dfMessenger.shadowRoot;
+    const button = shadowRoot.querySelector("df-messenger-chat").shadowRoot.querySelector("button");
+    button.click();
+}
+</script>
+
+</body>
+</html>
